@@ -1,8 +1,8 @@
-.PHONY: install brew link vscode claude all
+.PHONY: install brew link vscode claude orca all
 
 all: install
 
-install: brew link vscode claude
+install: brew link vscode claude orca
 
 brew:
 	@bash scripts/packages.sh
@@ -15,3 +15,6 @@ vscode:
 
 claude:
 	@bash scripts/claude.sh
+
+orca:
+	@bash scripts/orca.sh
