@@ -27,10 +27,6 @@
       "type": "http",
       "url": "https://mcp.notion.com/mcp"
     },
-    "google-drive": {
-      "type": "http",
-      "url": "https://drivemcp.googleapis.com/mcp/v1"
-    },
     "mermaid": {
       "type": "http",
       "url": "https://chatgpt.mermaid.ai/anthropic/mcp"

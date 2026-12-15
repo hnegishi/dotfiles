@@ -8,8 +8,8 @@
 #
 # 実行するたびに同名のサーバーを削除してから登録し直すので、何度実行しても結果は同じになる。
 #
-# SlackのMCP (mcp.slack.com) はここでは登録できない。動的クライアント登録に対応しておらず、
-# Claude Code単体ではOAuthのクライアントIDを取得できないためである。
+# SlackのMCP（mcp.slack.com）とGoogle DriveのMCP（drivemcp.googleapis.com）は、ここでは登録できない。
+# どちらも動的クライアント登録に対応しておらず、Claude Code単体ではOAuthのクライアントIDを取得できないためである。
 # Slackはclaude.ai側で登録済みのコネクタを使う。
 #
 # あわせて、GitHubで公開されているskillを`gh skill install`でユーザースコープに入れる。
