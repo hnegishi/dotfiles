@@ -2,20 +2,25 @@
 
 brew update
 brew upgrade
-brew install the_silver_searcher ctags jq wget gnupg \
+# tap付きの名前で指定すると、brew installがtapの追加と信頼（brew trust）を自動で行う
+brew install git the_silver_searcher ctags jq wget gnupg \
 peco zsh-completions zsh-autocomplete zsh-syntax-highlighting zsh-autosuggestions \
-autoconf \
+autoconf openssl@3 zstd \
 uv \
 yarn \
 asdf rbenv tfenv direnv \
-gitleaks gh
+gitleaks gh \
+awscli vercel mysql-client@8.0 parquet-cli \
+ffmpeg vhs scrcpy terminal-notifier \
+fujiwara/tap/ecsta getsentry/tools/sentry-cli
 
 brew install --cask \
   google-chrome slack spotify \
   visual-studio-code \
-  warp ghostty \
+  warp ghostty iterm2 \
   tableplus sequel-ace medis \
-  docker postman \
+  docker-desktop postman ngrok \
+  android-platform-tools \
   stablyai/orca/orca
 
 # Claude Code (native install - auto-updates)
