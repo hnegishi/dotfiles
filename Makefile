@@ -1,4 +1,4 @@
-.PHONY: install brew link vscode claude orca orca-backup orca-restore all
+.PHONY: install brew link vscode claude orca all
 
 all: install
 
@@ -18,10 +18,3 @@ claude:
 
 orca:
 	@bash scripts/orca.sh
-
-# installには含めない。復元は今のOrcaの状態を置き換えるので、必要なときに手で実行する
-orca-backup:
-	@bash scripts/orca-state.sh backup
-
-orca-restore:
-	@bash scripts/orca-state.sh restore "$(BACKUP)"
