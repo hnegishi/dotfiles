@@ -12,7 +12,7 @@ asdf rbenv tfenv direnv \
 gitleaks gh \
 awscli vercel mysql-client@8.0 parquet-cli \
 ffmpeg vhs scrcpy terminal-notifier \
-fujiwara/tap/ecsta getsentry/tools/sentry-cli
+fujiwara/tap/ecsta getsentry/tools/sentry
 
 brew install --cask \
   google-chrome slack spotify \
