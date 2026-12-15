@@ -11,6 +11,10 @@
 # SlackのMCP (mcp.slack.com) はここでは登録できない。動的クライアント登録に対応しておらず、
 # Claude Code単体ではOAuthのクライアントIDを取得できないためである。
 # Slackはclaude.ai側で登録済みのコネクタを使う。
+#
+# あわせて、GitHubで公開されているskillを`gh skill install`でユーザースコープに入れる。
+# SKILL.mdをdotfilesに複製せず配布元から取得するので、`gh skill update`で更新を追える。
+# `--force`で既存のものを上書きするので、すでに入っていても失敗しない（その時点の最新版になる）。
 
 set -eu
 
@@ -31,3 +35,17 @@ for name in $(jq -r '.mcpServers | keys[]' "$MCP_FILE"); do
 done
 
 printf "${GREEN}MCP servers registered. Run 'claude mcp list' to check auth status.${NC}\n"
+
+printf "Installing user-scope skills via gh skill...\n"
+
+# <リポジトリ> <リポジトリ内のskillのパス>
+# パスで指定すると、cli/cliのような大きいリポジトリでもツリー全体を探索せずに済む
+while read -r repo path; do
+  gh skill install "$repo" "$path" --agent claude-code --scope user --force >/dev/null </dev/null
+  printf "  %s (%s)\n" "$(basename "$path")" "$repo"
+done <<'EOF'
+cli/cli skills/gh
+github/gh-stack skills/gh-stack
+EOF
+
+printf "${GREEN}Skills installed.${NC}\n"

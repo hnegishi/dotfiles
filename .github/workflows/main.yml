@@ -14,3 +14,5 @@ jobs:
         env:
           ZSH_VERSION: 5.8
           ZSH_CACHE_DIR: ${GITHUB_WORKSPACE}/.oh-my-zsh/cache
+          # scripts/claude.shのgh skill installは、Actions上ではトークンが無いと失敗する
+          GH_TOKEN: ${{ github.token }}
