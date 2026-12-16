@@ -14,13 +14,8 @@ brew_install() {
   printf "${GREEN}Packages installed successfully.${NC}\n"
 }
 
-install_ohmyzsh() {
-  if [ ! -d "$HOME/.oh-my-zsh" ]; then
-    printf "Installing Oh My Zsh...\n"
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
-  else
-    printf "Oh My Zsh is already installed.\n"
-  fi
+setup_zsh() {
+  bash "$SCRIPT_DIR/zsh.sh"
 }
 
 setup_symlinks() {
@@ -29,7 +24,7 @@ setup_symlinks() {
 
 main() {
   brew_install
-  install_ohmyzsh
+  setup_zsh
   setup_symlinks
   printf "${GREEN}Setup complete. Open a new terminal to apply the zsh configuration.${NC}\n"
 }

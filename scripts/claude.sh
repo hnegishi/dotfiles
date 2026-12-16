@@ -18,7 +18,7 @@
 
 set -eu
 
-# 初回のmake installでは、直前に入れたclaudeの場所がまだPATHに無いため、ここで通す
+# 初回は.zshrcが未反映でPATHに無い
 export PATH="$HOME/.local/bin:$PATH"
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)

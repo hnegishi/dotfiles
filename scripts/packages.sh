@@ -30,7 +30,7 @@ curl -fsSL https://claude.ai/install.sh | bash
 asdf plugin add nodejs || true
 asdf install nodejs latest
 asdf set -u nodejs latest
-# 初回は.zshrcが未反映でshimsがPATHに無いため、ここで通す
+# 初回は.zshrcが未反映でPATHに無い
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 # typescript-lspプラグインの前提 (typescript-language-server)
