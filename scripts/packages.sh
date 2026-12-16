@@ -15,7 +15,7 @@ ffmpeg vhs scrcpy terminal-notifier \
 fujiwara/tap/ecsta getsentry/tools/sentry
 
 brew install --cask \
-  google-chrome slack spotify \
+  google-chrome google-drive slack spotify \
   visual-studio-code \
   warp ghostty iterm2 \
   tableplus sequel-ace medis \
