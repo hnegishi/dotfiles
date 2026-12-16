@@ -18,6 +18,9 @@
 
 set -eu
 
+# 初回のmake installでは、直前に入れたclaudeの場所がまだPATHに無いため、ここで通す
+export PATH="$HOME/.local/bin:$PATH"
+
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 DOT_DIRECTORY=$(cd "$SCRIPT_DIR/.." && pwd)
 MCP_FILE="$DOT_DIRECTORY/apps/claude/mcp.json"

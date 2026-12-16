@@ -5,6 +5,8 @@ DOT_DIRECTORY=$(cd "$SCRIPT_DIR/.." && pwd)
 VSCODE_SETTING_DIR=~/Library/Application\ Support/Code/User
 
 symlink_settings() {
+  # VS Codeを一度も起動していないとフォルダが無い
+  mkdir -p "$VSCODE_SETTING_DIR"
   rm -f "$VSCODE_SETTING_DIR/settings.json"
   ln -s "$DOT_DIRECTORY/apps/vscode/settings.json" "${VSCODE_SETTING_DIR}/settings.json"
 }
